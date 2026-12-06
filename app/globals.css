@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #1e2b22;
+  --cream: #f2e8d8;
+  --cherry: #9b2c1f;
+  --roast: #4a2e20;
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-cream: var(--cream);
+  --color-cherry: var(--cherry);
+  --color-roast: var(--roast);
+  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: var(--cream);
+  color: var(--forest);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-fraunces), Georgia, serif; }
+
+/* Marquee: two identical groups, shift by exactly one group for a seamless loop. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Visible focus ring on any background: cream ring with a cherry halo. */
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--cherry);
+}
